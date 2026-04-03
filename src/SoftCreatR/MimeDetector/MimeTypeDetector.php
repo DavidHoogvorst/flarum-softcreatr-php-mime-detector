@@ -27,7 +27,14 @@ class MimeTypeDetector
 
     public function getFileType(): array
     {
-        // Perform check
+        $pos = $this->byteCacheHandler->searchForBytes([0x41, 0x6e, 0x79, 0x52, 0x61, 0x69, 0x6c]);
+        if ($pos == 0x27 || $pos == 0x28 || $pos == 0x30) {
+            return [
+                'ext' => 'any',
+                'mime' => 'application/vnd.anyrail',
+            ];
+        }
+
         if ($this->byteCacheHandler->checkForBytes([0xFF, 0xD8, 0xFF])) {
             return [
                 'ext' => 'jpg',
