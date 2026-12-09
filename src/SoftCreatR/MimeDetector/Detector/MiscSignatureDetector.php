@@ -30,6 +30,16 @@ final class MiscSignatureDetector extends AbstractSignatureDetector
     {
         $buffer = $context->buffer();
 
+
+        $pos = $buffer->searchForBytes([0x41, 0x6e, 0x79, 0x52, 0x61, 0x69, 0x6c]);
+        if ($pos == 0x27 || $pos == 0x28 || $pos == 0x30) {
+            return $this->match('any', 'application/vnd.anyrail');
+        }
+
+        if ($buffer->checkForBytes([0x42, 0x4C, 0x45, 0x4E, 0x44, 0x45, 0x52])) {
+            return $this->match('blend', 'application/x-blender');
+        }
+
         if ($buffer->checkForBytes([0x42, 0x4C, 0x45, 0x4E, 0x44, 0x45, 0x52])) {
             return $this->match('blend', 'application/x-blender');
         }

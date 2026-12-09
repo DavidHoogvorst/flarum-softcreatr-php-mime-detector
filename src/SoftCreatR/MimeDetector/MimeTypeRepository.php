@@ -144,6 +144,7 @@ final class MimeTypeRepository
             'alias' => ['application/x.apple.alias'],
             'amr' => ['audio/amr'],
             'ani' => ['application/x-navi-animation'],
+            'any' => ['application/vnd.anyrail'],
             'ape' => ['audio/ape'],
             'apng' => ['image/apng'],
             'apk' => ['application/vnd.android.package-archive'],
